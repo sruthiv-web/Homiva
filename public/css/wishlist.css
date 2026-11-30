@@ -265,3 +265,7 @@
     color: #41482A;
     transform: scale(1.1);
 }
+.wishlist-remove-btn:hover {
+    color: #41482A;
+    transform: scale(1.1);
+}
