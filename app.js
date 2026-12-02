@@ -184,6 +184,9 @@ app.get("/order-success/:orderId", noCache, requireAuth,
 app.get("/suspended", (req, res) => {
     res.render("customer/suspended");
 });
+app.get("/{*splat}", (req, res) => {
+    res.status(404).render("404");
+});
 
 // Start Server
 const PORT = process.env.PORT || 3000;

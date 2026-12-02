@@ -6,11 +6,11 @@ async function requireAuth(req, res, next) {
     try {
         // 1. Get JWT token from cookie
         const isAdminRequest =
-    req.originalUrl.startsWith("/admin") ||
-    req.originalUrl.startsWith("/api/admin");
+            req.originalUrl.startsWith("/admin") ||
+            req.originalUrl.startsWith("/api/admin");
 
-const cookieName = isAdminRequest ? "adminToken" : "userToken";
-const token = req.cookies[cookieName];
+        const cookieName = isAdminRequest ? "adminToken" : "userToken";
+        const token = req.cookies[cookieName];
 
         // 2. Check whether token exists
         if (!token) {
@@ -52,7 +52,7 @@ const token = req.cookies[cookieName];
         const user = await User.findById(decoded.userId);
 
         if (!user) {
-res.clearCookie(cookieName);
+            res.clearCookie(cookieName);
             if (req.originalUrl.startsWith("/admin")) {
                 return res.redirect("/admin/login");
             }
@@ -66,19 +66,19 @@ res.clearCookie(cookieName);
 
             return res.redirect("/login");
         }
-if (isAdminRequest && user.role !== "admin") {
-    return res.status(403).json({
-        success: false,
-        message: "Admin access required."
-    });
-}
+        if (isAdminRequest && user.role !== "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Admin access required."
+            });
+        }
 
-if (!isAdminRequest && user.role !== "user") {
-    return res.status(403).json({
-        success: false,
-        message: "Customer access required."
-    });
-}
+        if (!isAdminRequest && user.role !== "user") {
+            return res.status(403).json({
+                success: false,
+                message: "Customer access required."
+            });
+        }
         // 5. Attach user details to request
         req.user = {
             id: user._id.toString(),
