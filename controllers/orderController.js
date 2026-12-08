@@ -501,6 +501,17 @@ async function verifyRazorpayPayment(req, res) {
                 message: "Payment is not completed."
             });
         }
+        // Check whether payment was already used
+        const existingOrder = await Order.findOne({
+            razorpayPaymentId: razorpay_payment_id
+        });
+
+        if (existingOrder) {
+            return res.status(409).json({
+                success: false,
+                message: "This payment has already been processed."
+            });
+        }
 
         // Validate address
         if (
@@ -761,6 +772,13 @@ async function verifyRazorpayPayment(req, res) {
 
         } catch (rollbackError) {
             console.error("Payment rollback error:", rollbackError);
+        }
+
+        if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: "This payment has already been processed."
+            });
         }
 
         return res.status(400).json({

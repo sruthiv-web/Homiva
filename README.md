@@ -76,6 +76,7 @@ Git & GitHub
 Create a .env file in the root directory and add the required environment variables.
 
      PORT=
+     NODE_ENV=development
      LOCAL_MONGODB_URI=
      MONGODB_URI=
 
@@ -92,6 +93,14 @@ Create a .env file in the root directory and add the required environment variab
      RAZORPAY_KEY_ID=
      RAZORPAY_KEY_SECRET=
      
+ 
+ ### Environment Configuration
+
+- Use `NODE_ENV=development` for local development.
+- Use `NODE_ENV=production` for production deployment.
+- The application uses `LOCAL_MONGODB_URI` in development.
+- The application uses `MONGODB_URI` in production.
+ 
  The admin password must contain at least 12 characters.
 
  Add any additional variables required by the project, including payment gateway credentials

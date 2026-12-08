@@ -89,6 +89,15 @@ razorpaySignature: {
     default: null
 }
 }, { timestamps: true });
+orderSchema.index(
+    { razorpayPaymentId: 1 },
+    {
+        unique: true,
+        partialFilterExpression: {
+            razorpayPaymentId: { $type: "string" }
+        }
+    }
+);
 
 module.exports = mongoose.model("Order", orderSchema);
 

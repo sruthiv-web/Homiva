@@ -3,13 +3,14 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
 async function requireAuth(req, res, next) {
-    try {
+    
         // 1. Get JWT token from cookie
         const isAdminRequest =
             req.originalUrl.startsWith("/admin") ||
             req.originalUrl.startsWith("/api/admin");
 
         const cookieName = isAdminRequest ? "adminToken" : "userToken";
+       try {
         const token = req.cookies[cookieName];
 
         // 2. Check whether token exists
